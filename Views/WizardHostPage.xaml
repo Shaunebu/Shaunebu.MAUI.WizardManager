@@ -1,0 +1,68 @@
+<ContentPage
+    x:Class="Shaunebu.MAUI.WizardManager.Client.Views.WizardHostPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:wizard="clr-namespace:Shaunebu.MAUI.WizardManager.Controls;assembly=Shaunebu.MAUI.WizardManager">
+
+    <ContentPage.Content>
+        <Grid Padding="20" RowDefinitions="Auto,Auto,*,Auto">
+
+            <!--  Title and Description  -->
+            <StackLayout Grid.Row="0" Spacing="5">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="24"
+                    Text="{Binding Title}" />
+                <Label
+                    FontSize="16"
+                    Text="{Binding Description}"
+                    TextColor="Gray" />
+            </StackLayout>
+
+            <!--  Progress  -->
+            <StackLayout
+                Grid.Row="1"
+                Orientation="Horizontal"
+                Spacing="5"
+                VerticalOptions="Center">
+                <Label FontAttributes="Bold" Text="{Binding CurrentStepIndex}" />
+                <Label Text="of" />
+                <Label FontAttributes="Bold" Text="{Binding TotalSteps}" />
+                <ProgressBar Progress="{Binding CurrentStepIndex, Converter={StaticResource StepToProgressConverter}, ConverterParameter={Binding TotalSteps}}" VerticalOptions="Center" />
+            </StackLayout>
+
+            <!--  Step content placeholder  -->
+            <ContentView x:Name="StepContainer" Grid.Row="2" />
+
+            <!--  Navigation buttons  -->
+            <Grid
+                Grid.Row="3"
+                Margin="0,20,0,0"
+                ColumnDefinitions="*,Auto,Auto,Auto,*">
+                <Button
+                    Grid.Column="0"
+                    Command="{Binding GoPreviousCommand}"
+                    IsVisible="{Binding CanGoPrevious}"
+                    Text="Previous" />
+                <Button
+                    Grid.Column="1"
+                    Command="{Binding ResetCommand}"
+                    Text="Reset" />
+                <Button
+                    Grid.Column="2"
+                    Command="{Binding CancelCommand}"
+                    Text="Cancel" />
+                <Button
+                    Grid.Column="3"
+                    Command="{Binding FinishCommand}"
+                    IsVisible="{Binding CanFinish}"
+                    Text="Finish" />
+                <Button
+                    Grid.Column="4"
+                    Command="{Binding GoNextCommand}"
+                    IsVisible="{Binding CanGoNext}"
+                    Text="Next" />
+            </Grid>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="Shaunebu.MAUI.WizardManager.Client.Views.SummaryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <ScrollView>
+        <StackLayout Padding="30" Spacing="25">
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="28"
+                HorizontalOptions="Center"
+                Text="Summary"
+                TextColor="#333333" />
+
+            <Label
+                FontSize="16"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                Text="Review your settings before finishing the setup."
+                TextColor="#666666" />
+
+            <Frame
+                Padding="15"
+                BackgroundColor="#F0F4F8"
+                CornerRadius="10">
+                <StackLayout Spacing="10">
+                    <Label FontSize="16" Text="Notifications: " />
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="{Binding EnableNotifications, StringFormat='{}{0}'}" />
+
+                    <Label FontSize="16" Text="Dark Mode: " />
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="{Binding DarkMode, StringFormat='{}{0}'}" />
+
+                    <Label FontSize="16" Text="Auto Sync: " />
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="{Binding AutoSync, StringFormat='{}{0}'}" />
+                </StackLayout>
+            </Frame>
+
+            <Label
+                FontSize="16"
+                HorizontalTextAlignment="Center"
+                Text="If everything looks good, click 'Finish' to complete the setup."
+                TextColor="#666666" />
+
+        </StackLayout>
+    </ScrollView>
+</ContentView>

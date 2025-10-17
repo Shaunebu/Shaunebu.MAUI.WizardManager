@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="Shaunebu.MAUI.WizardManager.Client.Views.PreferencesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <ScrollView>
+        <StackLayout Padding="30" Spacing="25">
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="28"
+                HorizontalOptions="Center"
+                Text="Your Preferences"
+                TextColor="#333333" />
+
+            <Label
+                FontSize="16"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                Text="Select the options that best fit your usage."
+                TextColor="#666666" />
+
+            <!--  Example: Toggle options  -->
+            <StackLayout Spacing="15">
+                <Frame
+                    Padding="10"
+                    BackgroundColor="#F0F4F8"
+                    CornerRadius="10">
+                    <StackLayout Orientation="Horizontal" VerticalOptions="Center">
+                        <Label
+                            FontSize="16"
+                            Text="Enable notifications"
+                            VerticalOptions="Center" />
+                        <Switch HorizontalOptions="EndAndExpand" IsToggled="{Binding EnableNotifications}" />
+                    </StackLayout>
+                </Frame>
+
+                <Frame
+                    Padding="10"
+                    BackgroundColor="#F0F4F8"
+                    CornerRadius="10">
+                    <StackLayout Orientation="Horizontal" VerticalOptions="Center">
+                        <Label
+                            FontSize="16"
+                            Text="Dark Mode"
+                            VerticalOptions="Center" />
+                        <Switch HorizontalOptions="EndAndExpand" IsToggled="{Binding DarkMode}" />
+                    </StackLayout>
+                </Frame>
+
+                <Frame
+                    Padding="10"
+                    BackgroundColor="#F0F4F8"
+                    CornerRadius="10">
+                    <StackLayout Orientation="Horizontal" VerticalOptions="Center">
+                        <Label
+                            FontSize="16"
+                            Text="Auto Sync Data"
+                            VerticalOptions="Center" />
+                        <Switch HorizontalOptions="EndAndExpand" IsToggled="{Binding AutoSync}" />
+                    </StackLayout>
+                </Frame>
+            </StackLayout>
+        </StackLayout>
+    </ScrollView>
+
+</ContentView>

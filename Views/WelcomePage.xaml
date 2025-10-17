@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="Shaunebu.MAUI.WizardManager.Client.Views.WelcomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <ScrollView>
+        <StackLayout
+            Padding="30"
+            Spacing="25"
+            VerticalOptions="Center">
+
+            <Image
+                HeightRequest="120"
+                HorizontalOptions="Center"
+                Source="welcome_icon.png" />
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="28"
+                HorizontalOptions="Center"
+                Text="Welcome to Our App!"
+                TextColor="#333333" />
+
+            <Label
+                FontSize="16"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                Text="This setup wizard will guide you through the initial configuration to get started quickly and easily."
+                TextColor="#666666" />
+
+            <Frame
+                Padding="15"
+                BackgroundColor="#F0F4F8"
+                CornerRadius="10">
+                <Label
+                    FontSize="16"
+                    Text="Click 'Next' to start setting up your preferences."
+                    TextColor="#444444" />
+            </Frame>
+
+        </StackLayout>
+    </ScrollView>
+</ContentView>
